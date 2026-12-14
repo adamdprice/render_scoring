@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Render Media — HubSpot Contact &amp; Company Scoring Handover Guide</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --ink: #1a1f1c;
+      --muted: #5a635e;
+      --accent: #0b3d2e;
+      --accent-soft: #e8f1ee;
+      --border: #dfe3e0;
+      --warn-bg: #fff8e6;
+      --warn-border: #e6c66a;
+      --qa-bg: #fdf2f2;
+      --qa-border: #e8b4b4;
+      --ok-bg: #edf7f1;
+      --ok-border: #a7d7bc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header.hero {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 36px 36px 32px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+    header.hero .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      opacity: 0.85;
+      margin-bottom: 8px;
+    }
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    header.hero p {
+      margin: 0;
+      opacity: 0.92;
+      max-width: 680px;
+    }
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      align-items: center;
+    }
+    nav.toc strong {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    nav.toc a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 21px;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 8px;
+    }
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 16.5px;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    code {
+      background: #f0f2f0;
+      border: 1px solid #e2e6e3;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #163329;
+    }
+    .callout {
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+    }
+    .callout.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .callout.qa {
+      background: var(--qa-bg);
+      border-color: var(--qa-border);
+    }
+    .callout.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+    .callout strong { display: inline-block; margin-bottom: 2px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f5f3;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-p1 { background: #dff3e8; color: #0b4f33; }
+    .b-p2 { background: #e6f0fa; color: #16497a; }
+    .b-p3 { background: #f2f2f2; color: #444; }
+    .b-zero { background: #fde8e8; color: #8c1d1d; }
+    .b-rev { background: #fff3cd; color: #7a5800; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .mini-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fafbfa;
+    }
+    .mini-box h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: var(--accent);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      section.card { break-inside: avoid; border-color: #ccc; }
+      nav.toc { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">Render Media · HubSpot Scoring Middleware</div>
+      <h1>Contact &amp; Company Scoring Handover Guide</h1>
+      <p>Everything your team needs to queue contacts for scoring, work the HubSpot list views and QA/Review tabs, and update the AI prompt or scoring metrics.</p>
+    </header>
+
+    <nav class="toc">
+      <strong>Jump to:</strong>
+      <a href="#scoring">1. How to Score Contacts</a>
+      <a href="#views">2. HubSpot List Views</a>
+      <a href="#qa-review">3. QA &amp; Review Tabs</a>
+      <a href="#admin">4. Updating the Prompt &amp; Metrics</a>
+    </nav>
+
+    <!-- SECTION 1 -->
+    <section class="card" id="scoring">
+      <h2>1. How to Get a Contact or Company Scored</h2>
+      <p>The scoring service runs automatically every <strong>15 minutes</strong> and checks HubSpot for any contacts queued for scoring.</p>
+
+      <h3>To score a contact (and their company)</h3>
+      <ol>
+        <li>Open the <strong>Contact</strong> record in HubSpot (or bulk-select contacts from a list/view).</li>
+        <li>Make sure the contact has a <strong>Job Title</strong> and an associated <strong>Company</strong> (with a website domain where possible).</li>
+        <li>Set <code>Render score requested</code> = <strong>Yes</strong> and save.</li>
+      </ol>
+
+      <h3>What happens next (within 15 minutes)</h3>
+      <ul>
+        <li>The scorer researches the company (using HubSpot data, Apollo, and public web evidence), classifies both the company and the contact, calculates the <strong>0–100 score</strong>, assigns a <strong>Priority Band</strong> (<code>P1</code>, <code>P2</code>, <code>P3</code>, or <code>Zero / QA</code>), and sets <code>Render sequence eligibility</code>.</li>
+        <li>Once complete, <code>Render score requested</code> automatically resets to <strong>No</strong>.</li>
+      </ul>
+
+      <div class="callout ok">
+        <strong>Safe by design:</strong> The scoring system <strong>never</strong> sends emails or enrols contacts into sequences automatically. It only scores and flags eligibility so your team stays in full control.
+      </div>
+
+      <h3>How company scoring &amp; re-scoring works</h3>
+      <ul>
+        <li>Companies are classified automatically whenever an associated contact is scored.</li>
+        <li>Once a company has been reviewed and approved (<code>Render classifications approved</code> = <strong>Yes</strong> on the Company record), the system reuses those approved company labels for all future contacts at that company.</li>
+        <li>To <strong>re-score</strong> any contact (for example after fixing a job title, company association, or approving company labels), simply set <code>Render score requested</code> = <strong>Yes</strong> again.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="card" id="views">
+      <h2>2. Understanding the HubSpot List Views</h2>
+      <p>The HubSpot views are built around two separate properties so that a contact's <strong>fit score</strong> is never confused with their <strong>outreach eligibility</strong>:</p>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>1. Render Priority (Fit Score)</h4>
+          <p style="margin:0;">How good a fit is this contact?<br><code>P1</code> · <code>P2</code> · <code>P3</code> · <code>Zero / QA</code></p>
+        </div>
+        <div class="mini-box">
+          <h4>2. Render sequence eligibility</h4>
+          <p style="margin:0;">Is it safe and approved to enrol them in cold outreach right now?<br><code>Eligible</code> · <code>Review</code> · <code>Hold — QA</code> · <code>Hold</code> · <code>Human Follow-up</code> · <code>Do Not Enrol</code></p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>View / Status</th>
+            <th>Property</th>
+            <th>What it means</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge b-p1">P1 (80–100)</span></td>
+            <td><code>Render Priority</code></td>
+            <td>Highest-priority target buyers (Priority A company, Fit A/B, Persona A, Manager+ seniority).</td>
+            <td>Focus outreach here first (filter by <code>Eligible</code>).</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-p2">P2 (60–79)</span></td>
+            <td><code>Render Priority</code></td>
+            <td>Strong secondary targets (Priority A/B company, Fit A/B, Persona A/B).</td>
+            <td>Secondary outreach wave (filter by <code>Eligible</code>).</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-p3">P3 (1–59)</span></td>
+            <td><code>Render Priority</code></td>
+            <td>Lower-priority or situational contacts (e.g. Persona C, lower company fit/priority, or Public Procurement).</td>
+            <td>Optional / targeted outreach only.</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-p1">Eligible</span></td>
+            <td><code>Render sequence eligibility</code></td>
+            <td>Passed all outreach safety checks and company labels are approved.</td>
+            <td>Ready to enrol into a HubSpot sequence.</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-p2">Human Follow-up</span></td>
+            <td><code>Render sequence eligibility</code></td>
+            <td>Active conversation detected (recent reply, meeting/proposal, or open deal).</td>
+            <td>Do not put in automated cold outreach — handle manually.</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-p3">Hold</span></td>
+            <td><code>Render sequence eligibility</code></td>
+            <td>Contact is already enrolled in an active sequence.</td>
+            <td>Wait until the current sequence finishes.</td>
+          </tr>
+          <tr>
+            <td><span class="badge b-zero">Do Not Enrol</span></td>
+            <td><code>Render sequence eligibility</code></td>
+            <td>Opted out, hard bounce, do-not-contact, Persona D, blacklisted/disqualified, existing/former client, or partner.</td>
+            <td>Never enrol in cold outreach.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="card" id="qa-review">
+      <h2>3. Deep Dive: The QA &amp; Review Tabs</h2>
+      <p><strong>QA</strong> stands for <strong>Quality Assurance</strong> — a quick human data or sign-off check before a contact enters automated outreach.</p>
+
+      <div class="callout qa">
+        <strong>A. Zero / QA</strong> (<code>Render Priority</code> = <strong>Zero / QA</strong>, Score = <strong>0</strong>)<br>
+        Contacts land here for one of two reasons:
+        <ul style="margin-bottom:4px;">
+          <li><strong>Persona D:</strong> Irrelevant function (Finance, Accounting, HR, L&amp;D/Training, Routine Admin). <em>Action: Leave out of outreach.</em></li>
+          <li><strong>Unresolved Company Entity:</strong> The system couldn't reliably identify the company or verify its scale (<code>Unverified</code>). <em>Action: Check/fix the company domain or association in HubSpot, then set <code>Render score requested</code> = <strong>Yes</strong>.</em></li>
+        </ul>
+      </div>
+
+      <div class="callout qa">
+        <strong>B. Hold — QA</strong> (<code>Render sequence eligibility</code> = <strong>Hold — QA</strong>)<br>
+        Contacts held back from outreach because of a <strong>CRM data or identity conflict</strong> (they may still be a good fit once fixed). Usually caused by an association conflict (e.g. email domain doesn't match the associated company) or an unresolved company entity.<br>
+        <em>Action: Check <code>Render eligibility reason</code> and <code>Render review flags</code>, fix the company association/domain, then set <code>Render score requested</code> = <strong>Yes</strong>.</em>
+      </div>
+
+      <div class="callout warn">
+        <strong>C. Review</strong> (<code>Render sequence eligibility</code> = <strong>Review</strong>)<br>
+        Contacts who may have a strong score (<code>P1</code>/<code>P2</code>/<code>P3</code>), but need a quick human sign-off before entering cold outreach.
+      </div>
+
+      <h3>What information you will see in the Review tab</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>HubSpot Field</th>
+            <th>Record</th>
+            <th>What it tells you</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Render eligibility reason</code></td>
+            <td>Contact</td>
+            <td>Plain-English reason the contact is in Review or Hold — QA.</td>
+          </tr>
+          <tr>
+            <td><code>Render Contact Score</code> &amp; <code>Render Priority</code></td>
+            <td>Contact</td>
+            <td>Calculated 0–100 score and band (<code>P1</code>, <code>P2</code>, <code>P3</code>, <code>Zero / QA</code>).</td>
+          </tr>
+          <tr>
+            <td><code>Render score explanation</code></td>
+            <td>Contact</td>
+            <td>Exact point breakdown (Priority + Fit + Persona + Seniority + Tier) and which gate was applied.</td>
+          </tr>
+          <tr>
+            <td><code>Render review flags</code></td>
+            <td>Contact / Company</td>
+            <td>Specific uncertainties the AI flagged during research (e.g. ambiguous job title or missing scale data).</td>
+          </tr>
+          <tr>
+            <td><code>Render company priority</code>, <code>Render fit grade</code>, <code>Render company tier</code></td>
+            <td>Company</td>
+            <td>The AI's proposed company classifications.</td>
+          </tr>
+          <tr>
+            <td><code>Render company explanation</code> &amp; <code>Render evidence summary</code></td>
+            <td>Company</td>
+            <td>Why the AI chose those company labels and what web/Apollo/CRM evidence it used.</td>
+          </tr>
+          <tr>
+            <td><code>Render classifications approved</code></td>
+            <td>Company</td>
+            <td>Set to <strong>Yes</strong> once you accept (or edit) the company labels.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>What to do for each Review reason</h3>
+      <ol>
+        <li><strong>"Company classifications not approved yet"</strong> <em>(most common for new companies)</em>:
+          Open the associated <strong>Company</strong> record, review the AI's proposed Priority, Fit, and Tier (edit if you disagree), and set <code>Render classifications approved</code> = <strong>Yes</strong>. Then set <code>Render score requested</code> = <strong>Yes</strong> on the contact(s) so they update to <strong>Eligible</strong>.
+        </li>
+        <li><strong>"Public procurement route"</strong>:
+          Public sector or procurement body — handle via your public procurement process rather than standard cold sequences.
+        </li>
+        <li><strong>"Missing info, unknown sequence status..."</strong>:
+          Check <code>Render review flags</code> (usually a missing Job Title or unclear seniority). Fill in the missing detail in HubSpot and set <code>Render score requested</code> = <strong>Yes</strong>.
+        </li>
+      </ol>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="card" id="admin">
+      <h2>4. Updating the Prompt &amp; Scoring Metrics (Admin App)</h2>
+      <p>Both the <strong>AI classification instructions</strong> and the <strong>scoring weights &amp; band thresholds</strong> are stored together in one versioned document inside the Admin App.</p>
+
+      <div class="callout">
+        <strong>Admin App URL:</strong> <a href="https://render-scoring-production.up.railway.app" target="_blank" rel="noopener">https://render-scoring-production.up.railway.app</a><br>
+        <strong>Login:</strong> Username <code>admin</code> + your admin password (stored in Railway as <code>RENDER_ADMIN_PASSWORD</code>).
+      </div>
+
+      <h3>Pages in the Admin App</h3>
+      <ul>
+        <li><strong>Prompts (<code>/prompts</code>):</strong> View the active prompt and scoring metrics, export to Markdown, import updated versions, or revert to any previous version.</li>
+        <li><strong>Scoring history (<code>/history</code>):</strong> Searchable log of contacts scored, their scores, eligibility, and which prompt version was used.</li>
+        <li><strong>Token usage (<code>/usage</code>):</strong> OpenAI API token usage and cache hit rate over the last 30 days.</li>
+      </ul>
+
+      <h3>Step-by-step: Updating the prompt or scoring metrics</h3>
+      <ol>
+        <li>Go to <strong>Prompts</strong> (<code>/prompts</code>) and click <strong>Export active</strong>. This downloads a single <code>.md</code> file containing:
+          <ul>
+            <li><code>## System prompt</code> — How the AI classifies Company Tier, Render Fit, Company Priority, Persona Fit, and Seniority.</li>
+            <li><code>## Company instruction</code> &amp; <code>## Contact instruction</code> — Short task prompts.</li>
+            <li><code>## Scoring metrics</code> — A JSON block with all point values (<code>priority_points</code>, <code>fit_points</code>, <code>persona_points</code>, <code>seniority_points</code>, <code>tier_points</code>), <code>p1_seniority</code>, hard-zero rules, and band thresholds (<code>p1_min</code>, <code>p2_min</code>, <code>p2_max</code>, <code>p3_max</code>).</li>
+          </ul>
+        </li>
+        <li>Edit the <code>.md</code> file in any text editor (or paste it into ChatGPT to help draft changes). Keep the <code>##</code> headings and the JSON format under <code>## Scoring metrics</code> intact.</li>
+        <li>Return to <code>/prompts</code>, upload the updated <code>.md</code> file under <strong>Import updated prompt</strong>, add a short note describing what changed, tick <strong>Activate immediately</strong>, and click <strong>Import</strong>.</li>
+        <li><strong>Rolling back:</strong> Every import is saved in <strong>Prompt history</strong>. Click <strong>Activate</strong> next to any previous version to revert immediately.</li>
+        <li><strong>Re-scoring existing contacts:</strong> New prompt/metric versions apply to all future scoring runs. To re-score already-scored contacts with the new rules, set <code>Render score requested</code> = <strong>Yes</strong> on those contacts in HubSpot.</li>
+      </ol>
+    </section>
+
+    <footer>
+      Render Media · HubSpot Scoring Middleware Handover Guide
+    </footer>
+  </div>
+</body>
+</html>

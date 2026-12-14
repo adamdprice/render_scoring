@@ -1,0 +1,9 @@
+# Second Railway service: render-scoring-cron
+# Deploy while linked to that service (or paste these settings in the dashboard).
+[build]
+builder = "RAILPACK"
+
+[deploy]
+startCommand = "python -m render_scoring run"
+cronSchedule = "*/15 * * * *"
+restartPolicyType = "NEVER"

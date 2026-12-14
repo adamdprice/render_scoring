@@ -1,0 +1,8 @@
+[build]
+builder = "RAILPACK"
+
+[deploy]
+# Always-on admin UI. Cron scoring is a separate service (see railway.cron.toml).
+startCommand = "python -m render_scoring admin"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10

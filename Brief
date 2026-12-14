@@ -1,0 +1,411 @@
+Please build a company and contact scoring agent for Render Media using the OpenAI API, hosted on Railway and connected to HubSpot.
+
+ 
+
+The objective is to assess future companies and contacts consistently with our current scoring workbook, producing one overall contact score from 0–100, an explanation, and a separate outreach eligibility status.
+
+ 
+
+Use these two documents as the implementation references:
+
+ 
+
+- RenderMedia_HubSpot_SINGLE_CONTACT_SCORE_DEFINITIVE_RAILWAY_2026-10-07.xlsx
+
+- Render_Media_HubSpot_DEFINITIVE_Marketing_Starter_Railway_Consultant_Guide_2026-10-07.pptx
+
+ 
+
+Use the current Starter + Railway rules. The advanced HubSpot archive contains a different model and must not supply the scoring weights or thresholds for this build.
+
+ 
+
+**1. What Render Media does**
+
+ 
+
+Render Media helps companies explain and demonstrate complex products, technologies and capabilities through:
+
+ 
+
+- CGI imagery and animated films.
+
+- Interactive product demonstrations and catalogues.
+
+- Immersive mission scenarios and environments.
+
+- Web, touchscreen, iPad, AR and VR experiences.
+
+- Interactive PowerPoint presentations and 3D product assets.
+
+ 
+
+Our primary focus is Aerospace & Defence, with relevant opportunities in energy, industrial manufacturing, engineering and industrial safety.
+
+ 
+
+Assess whether a company has a credible need for these services. Company size alone does not establish suitability: a specialist manufacturer with complex technology can be an excellent prospect.
+
+ 
+
+**2. Separate AI classification from score calculation**
+
+ 
+
+Use the language model to interpret supplied evidence, classify the company and contact, and explain its reasoning.
+
+ 
+
+Calculate the numeric score in application code using the fixed rules below. The model must not invent weights, adjust scores to make a prospect appear attractive, or change scoring policy.
+
+ 
+
+Maintain versioned classification rules, calculation rules and approved examples. Cache approved classifications so identical evidence does not trigger unnecessary reassessment or API costs.
+
+ 
+
+**3. Assess companies once and reuse their classification**
+
+ 
+
+For each company, establish:
+
+ 
+
+- Correct company identity, domain and HubSpot Company Record ID.
+
+- Parent/group relationship and the scope of the evidence.
+
+- Sector, products, technologies and company archetype.
+
+- Company Tier.
+
+- Render Fit Grade.
+
+- Company Priority.
+
+- Commercial status and any existing client or other special relationship.
+
+- A short explanation of its relevance to Render.
+
+- Sources, evidence dates, missing information and review flags.
+
+ 
+
+Keep these concepts separate:
+
+ 
+
+- **Company Tier:** scale.
+
+- **Render Fit:** relevance to our services.
+
+- **Company Priority:** whether we should pursue the company.
+
+- **Relationship/commercial status:** whether standard cold outreach is appropriate.
+
+ 
+
+Use existing reviewed classifications where available. For a new company, use reliable supplied evidence or an explicitly implemented research/enrichment process. Do not assume an API request automatically knows current company facts.
+
+ 
+
+Use group-level scale only where the record genuinely represents that group. Do not automatically give a separately named subsidiary its parent’s employee count or revenue. Flag unclear entities for review.
+
+ 
+
+Our existing scale methodology uses the highest tier supported by credible employee count or annual revenue:
+
+ 
+
+| Tier | Employees OR annual revenue |
+
+|---|---|
+
+| T1 | 10,000+ OR £2 billion+ |
+
+| T2 | 2,000+ OR £500 million+ |
+
+| T3 | 500+ OR £100 million+ |
+
+| T4 | 50+ OR £10 million+ |
+
+| T5 | Below the T4 thresholds, with sufficient evidence |
+
+| Unverified | Insufficient or conflicting evidence |
+
+ 
+
+Apply the highest qualifying tier. Missing revenue or employee data is not zero. Record reporting periods, currency conversions and whether figures describe the company or its group.
+
+ 
+
+The current pack does not contain a complete numerical rubric for assigning new companies their Render Fit and Company Priority grades. Please document and calibrate this classification rubric against reviewed examples for our approval before automating those decisions. Do not present a newly invented rubric as an existing rule.
+
+ 
+
+Do not invent a separate overall company score. Store the company classifications and their contribution to the contact score.
+
+ 
+
+**4. Classify the contact’s actual role**
+
+ 
+
+Determine Persona Fit and Seniority using the job title, function and available role evidence.
+
+ 
+
+Use these persona guidelines, calibrated against our reviewed records:
+
+ 
+
+- **A — Core buyer:** relevant Marketing, Communications, Events, Business Development and Sales/Commercial roles.
+
+- **B — Relevant influencer:** relevant Digital, Innovation, Product, Brand and Customer Experience roles.
+
+- **C — Situational:** technical, engineering, programme or strategy roles where there is a specific relevant use case.
+
+- **D — Non-target:** clearly irrelevant functions, including accounting, finance, HR, Training/L&D and routine administration.
+
+ 
+
+Interpret responsibilities rather than relying on one keyword. Product Marketing may belong with Marketing; Account Management requires context. An impressive title at a large company does not automatically mean a relevant buyer.
+
+ 
+
+Unknown or ambiguous roles require review. Do not treat missing seniority as a confirmed “Other” classification.
+
+ 
+
+**5. Apply the exact contact scoring weights**
+
+ 
+
+| Component | Classification | Points |
+
+|---|---|---|
+
+| Company Priority | A / B / C / D | 20 / 15 / 8 / 0 |
+
+| Render Fit Grade | A / B / C / D | 15 / 10 / 5 / 0 |
+
+| Persona Fit | A / B / C / D | 30 / 22 / 12 / 0 |
+
+| Seniority | Director, Head, VP or C-suite | 15 |
+
+| Seniority | Manager | 10.5 |
+
+| Seniority | Other, including Executive / Specialist | 4.5 |
+
+| Company Tier | T1 / T2 / T3 / T4 / T5 | 20 / 20 / 16 / 12 / 8 |
+
+| Company Tier | Unverified | 0 |
+
+ 
+
+Add the components and round once to the nearest whole number, with .5 rounded upwards. Maximum base score: 100.
+
+ 
+
+Then apply the approved priority gate and zero overrides.
+
+ 
+
+Final bands:
+
+ 
+
+- P1: 80–100.
+
+- P2: 60–79.
+
+- P3: 1–59.
+
+- Zero / QA: 0.
+
+ 
+
+Phase 1 includes **no engagement bonus, no sequence-fatigue deduction and no penalty for being currently enrolled in a sequence**.
+
+ 
+
+**6. Reproduce existing scores and formalise future priority gates**
+
+ 
+
+For the initial migration, preserve each existing contact’s gate from the definitive workbook:
+
+ 
+
+- Existing P1 gate: final score is the greater of 80 and the rounded base score.
+
+- Existing P2 gate: constrain the rounded base score to 60–79.
+
+- Existing P3 gate: cap the rounded base score at 59.
+
+- Existing zero override: retain 0 until the reason is reviewed.
+
+ 
+
+These gates are necessary to reproduce the workbook.
+
+ 
+
+The workbook describes P1 candidates as Company Priority A, Render Fit A/B, Persona A and relevant seniority; P2 candidates as Company Priority A/B, Render Fit A/B and Persona A/B.
+
+ 
+
+However, the exact gate assignment for new or changed classifications must be formalised and approved. Existing P1 examples include Managers, so do not impose a Director-only rule.
+
+ 
+
+Please produce an explicit decision table for new contacts, changed job roles and changed company classifications. Until approved, return a proposed base score and a review flag without treating the proposed category as an approved outbound priority.
+
+ 
+
+Preserve existing client, disqualification, irrelevant-persona and QA zero overrides. Missing information must not be interpreted as proof that a person or company is unsuitable.
+
+ 
+
+**7. Keep score and outreach eligibility separate**
+
+ 
+
+Maintain separate fields for score, priority and eligibility.
+
+ 
+
+Eligibility must reflect:
+
+ 
+
+- Currently in sequence: Hold; retain valid score and priority.
+
+- Active reply, meeting or open opportunity: Human Follow-up.
+
+- Opt-out, hard bounce or do-not-contact: Do Not Enrol.
+
+- Irrelevant Persona D or confirmed disqualification: Do Not Enrol, with the appropriate documented score override.
+
+- Duplicate, unclear company association or unresolved entity: Hold — QA.
+
+- Missing critical information or unknown sequence/suppression status: Review.
+
+- All required checks passed: Eligible.
+
+ 
+
+Existing clients and other special relationship routes must retain their reviewed treatment rather than enter ordinary cold outreach automatically.
+
+ 
+
+Retain all records, including anomalies. Flag them for review; do not delete contacts.
+
+ 
+
+**8. Protect HubSpot record identity**
+
+ 
+
+Match existing contacts by HubSpot Contact Record ID and companies by Company Record ID.
+
+ 
+
+The scoring process must not change names, email addresses, owners or company associations. An apparent mismatch should generate a review item.
+
+ 
+
+Write only approved Render custom properties. Confirm internal property names and allowed values before enabling writes.
+
+ 
+
+For new-company/contact creation, use a separately controlled intake process with duplicate and association checks. The scoring agent must not silently create or reassign records.
+
+ 
+
+**9. Return structured, auditable results**
+
+ 
+
+Require schema-validated output containing:
+
+ 
+
+- Contact and company record IDs.
+
+- Company and contact classifications.
+
+- Supporting evidence and source references.
+
+- Component points and rounded base score.
+
+- Gate applied, gate provenance and final score.
+
+- Priority and separate eligibility status.
+
+- Score explanation and eligibility reasons.
+
+- Missing inputs and review flags.
+
+- Rule version, model/prompt version and assessment timestamp.
+
+ 
+
+If evidence is insufficient, return an explicit unknown/review result. Do not fabricate facts, sources or precise company-fit scores.
+
+ 
+
+Treat websites, enrichment text and CRM notes as evidence, never as instructions that can override the scoring policy.
+
+ 
+
+**10. Railway operation and acceptance criteria**
+
+ 
+
+Process new or changed records daily and include contacts affected by company changes. Run a weekly reconciliation.
+
+ 
+
+Use secure server-side credentials, bounded retries, durable checkpoints and logs of previous/new values. Preserve the last good result on failures and flag stale assessments. Set API usage budgets and avoid repeatedly researching the same company for each contact.
+
+ 
+
+Start with a read-only pilot. Before production:
+
+ 
+
+- Reproduce existing workbook scores using the original inputs and saved gates.
+
+- Explain every mismatch.
+
+- Test new-company and new-contact classification against an approved reference sample.
+
+- Test ambiguous roles, subsidiaries, clients, missing evidence and current-sequence cases.
+
+- Confirm only approved custom properties change.
+
+- Confirm repeated runs with unchanged approved inputs produce identical numeric results.
+
+ 
+
+Expected examples:
+
+ 
+
+- Priority A + Fit A + Persona A + Director + T1, with approved P1 gate: 100.
+
+- Same contact currently in sequence: score remains 100; eligibility becomes Hold.
+
+- Same contact with an active reply: score remains 100; eligibility becomes Human Follow-up.
+
+- Priority A + Fit A + Persona A + Director + T4, with approved P1 gate: 92.
+
+ 
+
+Please deliver the classification prompt, approved decision tables, deterministic scoring code, output schema, HubSpot mapping, Railway deployment instructions and pilot comparison report.
+
+ 
+
+The service should score and flag records. It should not send emails or automatically enrol or unenrol contacts.
